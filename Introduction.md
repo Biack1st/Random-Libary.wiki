@@ -51,4 +51,15 @@ Libary:GetRandomChance(Loot, "Name") -- returns the "Name" index from the mini-t
 ## This library can also get a random point inside models, parts, and regions!
 ### Yep! You can also use this module to get a random point inside objects! This section will cover this functionality of the Library. 
 
-In order to get a random point inside a part you must use the `:GetRandomPointInPart` function. This function expects **1 argument**. The desired part you'd like to get a random point from. 
+This library can effectively get a random point inside objects. In order to get a random point inside a part you must use the `:GetRandomPointInPart` function. This function expects **1 argument**. The desired part you'd like to get a random point from. **This function will return a CFrame. **
+
+### It's as simple as:
+```lua
+--- script inside part
+local Library = require(game.ReplicatedStorage.RandomLibary)
+local RandomPoint = Library:GetRandomPointInPart(script.Parent) -- gets a random point inside the part
+local NewPart = Instance.new("Part") -- creates a new part
+NewPart.Anchored = true
+NewPart.CFrame = RandomPoint -- sets the new part's cframe to the random point
+```
+
