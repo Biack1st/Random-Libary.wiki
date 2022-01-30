@@ -48,6 +48,7 @@ local Loot = {
 Libary:GetRandomChance(Loot, "Name") -- returns the "Name" index from the mini-table the script got.
 ```
 
+## This library can also get a random point inside models, parts, and regions!
+### Yep! You can also use this module to get a random point inside objects! This section will cover this functionality of the Library. 
 
-
- 
+In order to get a random point inside a part you must use the `:GetRandomPointInPart` function. This function expects **1 argument**. The desired part you'd like to get a random point from. 
