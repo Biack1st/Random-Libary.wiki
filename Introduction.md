@@ -69,6 +69,15 @@ NewPart.Parent = workspace -- sets the part's parent to workspace.
 In order to get a random point inside a model, you must use the `:GetRandomPointInModel`. This function expects 1 argument, the desired model of which you'd like to get a random point from. **This function will return a cframe**
 
 ### Example Code:
+```lua
+--- script inside a model
+local Library = require(game.ReplicatedStorage.RandomLibary)
+local RandomPoint = Library:GetRandomPointInModel(script.Parent) -- gets a random point inside the model
+local NewPart = Instance.new("Part") -- creates a new part
+NewPart.Anchored = true
+NewPart.CFrame = RandomPoint -- sets the new part's cframe to the random point
+NewPart.Parent = workspace
+```
 
 
 
