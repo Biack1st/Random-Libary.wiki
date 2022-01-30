@@ -28,5 +28,26 @@ Part.CFrame = RandomCFrame
 Part.Parent = workspace
 
 ```
+Getting a random chance requires **at least 1 argument**. The input should have a table with multiple mini-tables. Structured as:
+```lua
+local Loot = {
+	["Object1"] = {
+		["Chance"] = 100 -- each mini-table must have an index in it called "Chance". 
+	}
+}
+```
+  The second argument inside the :GetRandomChance function is what the function will return from what it got. **This argument is not required**. By default, it will return the mini-table the script got. But with the second argument, you can make the script return a certain index(via number or string) from the mini-table the script got. You can do so by doing:
+```lua
+local Libary = require(game.ReplicatedStorage.RandomLibary)
+local Loot = {
+	["Object1"] = {
+		["Chance"] = 100, -- each mini-table must have an index in it called "Chance". 
+		["Name"] = "Object1", -- the name of our object(not required)
+	}
+}
+Libary:GetRandomChance(Loot, "Name") -- returns the "Name" index from the mini-table the script got.
+```
+
+
 
  
