@@ -80,4 +80,21 @@ NewPart.Parent = workspace
 ```
 
 
+## Getting a random point in a Region3
+In order to get a random point inside a region, you must use the function `:GetRandomPointInRegion`. This function expects 2 arguments. The region's Size and CFrame. **This function will return a CFrame**.
+
+**Example Code:**
+```lua
+--- script inside a Part.
+local Library = require(game.ReplicatedStorage.RandomLibary)
+local Region = Region3.new(script.Parent.Position - script.Parent.Size/2, script.Parent.Position + script.Parent.Script/2) -- gets the dimensions of the part and makes it into a region.
+local RandomPoint = Library:GetRandomPointInRegion(Region.Size, Region.CFrame) -- gets random point
+local Part = Instance.new("Part") -- creates part
+Part.CFrame = RandomPoint 
+Part.Anchored = true
+Part.Parent = workspace
+
+```
+
+
 
